@@ -5,7 +5,7 @@ import requests
 years = [2026,2025]
 leagues = ["PL", "PD", "SA", "BL1", "CL"]
 class CompetitionApiClient (CompetitionInterface):
-    def __init__(self, url: str):
+    def __init__(self):
         self.url = "https://api.football-data.org/v4"
         self.key = os.environ.get("COMPETITION_API_KEY")
         self.storage =  LocalStorage()
@@ -33,5 +33,10 @@ class CompetitionApiClient (CompetitionInterface):
 
             data = response.json()
             self.storage.save_data(data, league, season, type="teams")
+            self.storage.save_teams(data["teams"], league, season)
             teams_by_league[league] = data
         return teams_by_league
+
+
+def get_competition_service() -> CompetitionInterface:
+    return CompetitionApiClient()

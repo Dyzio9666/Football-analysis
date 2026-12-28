@@ -1,14 +1,45 @@
 import json
+import re
 from pathlib import Path
 
+
 class LocalStorage:
-    def save_data(self, data, league : str,year : int,type : str):
-        data_path = Path(__file__).parent.joinpath(f"../data/{type}/{league}/{year}.json")
-        data_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(data_path, "w") as f:
-            try:
-                json.dump(data, f)
-            except FileExistsError as e:
-                print(f"File already exists: {e}")
-            except Exception as e:
-                print(f"Error saving data: {e}")
+    def __init__(self, base_path: Path | None = None):
+        self.base_path = (
+            Path(base_path)
+            if base_path is not None
+            else Path(__file__).resolve().parent.parent / "data"
+        )
+
+    def save_data(self, data, league: str, year: int, type: str):
+        data_path = self.base_path / type / league / f"{year}.json"
+        self._write_json(data_path, data)
+
+    def save_teams(self, teams: list[dict], league: str, year: int):
+        for team in teams:
+            data_path = (
+                self.base_path / "teams" / league / str(year)
+                / self._team_filename(team)
+            )
+            self._write_json(data_path, team)
+            self.save_players(team, league, year)
+
+    def save_players(self, team: dict, league: str, year: int):
+        data_path = (
+            self.base_path / "players" / league / str(year)
+            / self._team_filename(team)
+        )
+        self._write_json(data_path, team["squad"])
+
+    def _team_filename(self, team: dict) -> str:
+        name = team.get("shortName") or team["name"]
+        safe_name = re.sub(r"[^\w .-]", "_", name).strip(" .") or "team"
+        return f"{safe_name}-{team['id']}.json"
+
+    def _write_json(self, data_path: Path, data):
+        content = json.dumps(data, ensure_ascii=False, indent=2)
+        try:
+            data_path.parent.mkdir(parents=True, exist_ok=True)
+            data_path.write_text(content, encoding="utf-8")
+        except OSError as error:
+            raise OSError(f"Could not save JSON to {data_path}: {error}") from error
