@@ -169,6 +169,8 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "logging" },
+    { name = "logging-py" },
     { name = "requests" },
     { name = "uvicorn" },
 ]
@@ -176,6 +178,8 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.169.1" },
+    { name = "logging", specifier = ">=0.4.9.6" },
+    { name = "logging-py", specifier = ">=0.3.17" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "uvicorn", specifier = ">=0.58.0" },
 ]
@@ -196,6 +200,21 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
+]
+
+[[package]]
+name = "logging"
+version = "0.4.9.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/93/4b/979db9e44be09f71e85c9c8cfc42f258adfb7d93ce01deed2788b2948919/logging-0.4.9.6.tar.gz", hash = "sha256:26f6b50773f085042d301085bd1bf5d9f3735704db9f37c1ce6d8b85c38f2417", size = 96029, upload-time = "2013-06-04T23:43:22.086Z" }
+
+[[package]]
+name = "logging-py"
+version = "0.3.17"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/32/5f/cbfa177faea3a884738273539e7ee4a93be01e06e4bb8bde59c1d3eebd23/logging-py-0.3.17.tar.gz", hash = "sha256:8c093521deb7d6f745d7207b22ce3040140122134aaae3a3b9041536d59f2d64", size = 7539, upload-time = "2018-11-09T10:05:17.379Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/ca/fc322ef2184d9c0abb6a95c249b49b1ef13e0ec53efd37ec0bb5425bc907/logging_py-0.3.17-py3-none-any.whl", hash = "sha256:2be2df06801b812356b9edb36201abecd1833b30c47ffad63e98e35fe255a64a", size = 9636, upload-time = "2018-11-09T10:05:13.845Z" },
 ]
 
 [[package]]
