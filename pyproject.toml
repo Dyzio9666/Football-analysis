@@ -9,5 +9,6 @@ dependencies = [
     "logging>=0.4.9.6",
     "logging-py>=0.3.17",
     "requests>=2.34.2",
+    "slowapi>=0.1.10",
     "uvicorn>=0.58.0",
 ]
