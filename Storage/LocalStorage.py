@@ -41,8 +41,11 @@ class LocalStorage:
 
     def _write_json(self, data_path: Path, data):
         content = json.dumps(data, ensure_ascii=False, indent=2)
+
         try:
             data_path.parent.mkdir(parents=True, exist_ok=True)
             data_path.write_text(content, encoding="utf-8")
         except OSError as error:
             raise OSError(f"Could not save JSON to {data_path}: {error}") from error
+        blob_path = data_path.relative_to(self.base_path).as_posix()
+        self.azure_storage.upload(str(blob_path), content.encode("utf-8"))

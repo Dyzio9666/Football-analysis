@@ -14,3 +14,12 @@ class AzureDataLakeStorage(AzureClientI):
         self.container = self.client.get_container_client("bronze")
     def upload(self,path : str ,data : bytes) -> None:
         self.container.upload_blob(name=path, data=data, overwrite=True)
+    def download(self,path : str) -> bytes:
+        blob = self.container.get_blob_client(path)
+        return blob.download_blob().readall()
+    def exists(self,path : str) -> bool:
+        blob = self.container.get_blob_client(path)
+        return blob.exists()
+    def list_files(self) -> list[str]:
+        names = [blob.name for blob in self.container.list_blobs()]
+        return names
