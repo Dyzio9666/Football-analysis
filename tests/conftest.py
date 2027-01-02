@@ -1,8 +1,19 @@
+from unittest.mock import create_autospec
+
 import pytest
 import requests
 
 from competition.competitionService import CompetitionApiClient
+from Storage.AzureDataLakeStorage import AzureDataLakeStorage
 from Storage.LocalStorage import LocalStorage
+
+
+@pytest.fixture(autouse=True)
+def mock_azure_storage(monkeypatch):
+    storage = create_autospec(AzureDataLakeStorage, instance=True, spec_set=True)
+    # Replace the constructor where LocalStorage uses it, before creating clients.
+    monkeypatch.setattr("Storage.LocalStorage.AzureDataLakeStorage", lambda: storage)
+    return storage
 
 
 @pytest.fixture(autouse=True)
