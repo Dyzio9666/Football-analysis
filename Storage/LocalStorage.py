@@ -2,6 +2,8 @@ import json
 import re
 from pathlib import Path
 
+from Storage.AzureDataLakeStorage import AzureDataLakeStorage
+
 
 class LocalStorage:
     def __init__(self, base_path: Path | None = None):
@@ -10,6 +12,7 @@ class LocalStorage:
             if base_path is not None
             else Path(__file__).resolve().parent.parent / "data"
         )
+        self.azure_storage = AzureDataLakeStorage()
 
     def save_data(self, data, league: str, year: int, type: str):
         data_path = self.base_path / type / league / f"{year}.json"
